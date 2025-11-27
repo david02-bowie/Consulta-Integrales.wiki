@@ -12,6 +12,7 @@ Además, se aplica programación funcional en Scala mediante funciones de orden 
 El método de Simpson 1/3 aproxima la integral definida:
 
 <img width="168" height="72" alt="image" src="https://github.com/user-attachments/assets/73da35bb-21bb-45c1-bf90-5a9322cbae5b" />
+
 mediante un polinomio cuadrático que pasa por:
 
 <img width="712" height="370" alt="image" src="https://github.com/user-attachments/assets/120a3a01-9879-4973-90ef-d4daa851a993" />
@@ -98,7 +99,7 @@ El cálculo del error permite comparar la aproximación numérica con valores te
 
 La combinación de matemáticas y programación funcional muestra cómo Scala es una herramienta potente para problemas numéricos.
 
-📌 10. Bibliografía / Fuentes
+📌 6. Bibliografía / Fuentes
 
 * Apunte académico del trabajo “Programación Funcional y Reactiva – Higher Order Functions” 
 
