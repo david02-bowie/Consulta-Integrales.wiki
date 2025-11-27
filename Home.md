@@ -10,8 +10,10 @@ Además, se aplica programación funcional en Scala mediante funciones de orden 
 📌 2. Fundamento Teórico del Método de Simpson 1/3
 
 El método de Simpson 1/3 aproxima la integral definida:
+
 <img width="168" height="72" alt="image" src="https://github.com/user-attachments/assets/73da35bb-21bb-45c1-bf90-5a9322cbae5b" />
 mediante un polinomio cuadrático que pasa por:
+
 <img width="712" height="370" alt="image" src="https://github.com/user-attachments/assets/120a3a01-9879-4973-90ef-d4daa851a993" />
 
 Interpretación
@@ -45,7 +47,9 @@ Resultado
 Devuelve un número real equivalente a la aproximación de la integral mediante Simpson.
 Pasos internos
 1.Calcular el punto medio:
+
 <img width="121" height="73" alt="image" src="https://github.com/user-attachments/assets/f396509f-d673-4ead-b229-a9b1a77ddeb2" />
+
 2.Evaluar la función en los tres puntos:
 f(a)
 
@@ -77,7 +81,9 @@ obtenido
 Error=∣esperado−obtenido∣
 
 Este error cuantifica qué tan precisa fue la aproximación numérica.
+
 <img width="333" height="32" alt="image" src="https://github.com/user-attachments/assets/1f5692aa-1fca-45b0-8225-8bc7cde7ec5a" />
+
 Este error cuantifica qué tan precisa fue la aproximación numérica.
 
 📌 5. Conclusiones del Trabajo
