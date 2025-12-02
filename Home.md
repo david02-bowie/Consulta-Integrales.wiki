@@ -1,112 +1,176 @@
-Integración Numérica con Método de Simpson 1/3 usando Programación Funcional en Scala 
+Integración Numérica con Higher Order Functions – Método de Simpson
+Índice
 
-📌 1. Introducción
+¿Qué son las Higher Order Functions?
 
-La integración numérica permite aproximar el valor de una integral definida cuando la solución analítica es complicada, imposible o poco práctica.
-En este trabajo se implementa el método de Simpson 1/3, una técnica clásica de aproximación basada en un polinomio cuadrático que interpola tres puntos de la función.
+Fundamento Matemático del Método de Simpson
 
-Además, se aplica programación funcional en Scala mediante funciones de orden superior, funciones como parámetros y uso de map para procesar varias integrales de forma expresiva y concisa.
+Análisis del Código
 
-📌 2. Fundamento Teórico del Método de Simpson 1/3
+Errores y Precisión
 
-El método de Simpson 1/3 aproxima la integral definida:
+Ventajas del Enfoque Funcional
 
-<img width="168" height="72" alt="image" src="https://github.com/user-attachments/assets/73da35bb-21bb-45c1-bf90-5a9322cbae5b" />
+¿Qué son las Higher Order Functions?
 
-mediante un polinomio cuadrático que pasa por:
+Dentro del paradigma funcional, una Higher Order Function (HOF) es una función con la capacidad de:
 
-<img width="712" height="370" alt="image" src="https://github.com/user-attachments/assets/120a3a01-9879-4973-90ef-d4daa851a993" />
+Recibir otras funciones como argumentos,
 
-Interpretación
-Se divide el intervalo 
-[a,b] en dos partes.
+Retornar funciones,
 
-Se evalúa la función en:
+O ambas cosas a la vez.
 
-1. el límite inferior,
+Esto significa que las funciones se tratan como valores, lo que permite pasarlas, guardarlas y manipularlas igual que cualquier otro dato.
 
-1. el límite superior,
+En este proyecto, la función integracion es una HOF porque recibe como parámetro una función f(x).
+Gracias a eso, el programa puede integrar diferentes funciones sin cambiar la estructura interna del código.
 
-1. el punto medio.
+Fundamento Matemático del Método de Simpson
 
-La función es aproximada por una parábola (polinomio de grado 2).
+El método de Simpson 1/3 es una técnica de integración numérica que aproxima el área bajo una curva ajustando un polinomio de segundo grado sobre el intervalo.
 
-📌 3. Diseño de la Función integracion
+La aproximación está dada por la expresión:
 
-La función integracion debe:
+∫
+𝑎
+𝑏
+𝑓
+(
+𝑥
+)
+ 
+𝑑
+𝑥
+≈
+𝑏
+−
+𝑎
+6
+[
+𝑓
+(
+𝑎
+)
++
+4
+𝑓
+(
+𝑎
++
+𝑏
+2
+)
++
+𝑓
+(
+𝑏
+)
+]
+∫
+a
+b
+	​
 
-Parámetros
+f(x)dx≈
+6
+b−a
+	​
 
-Una función 
-f(x) — función de orden superior.
+[f(a)+4f(
+2
+a+b
+	​
 
-Los límites de integración:
-*a → límite inferior
-*b → límite superior
+)+f(b)]
 
-Resultado
-Devuelve un número real equivalente a la aproximación de la integral mediante Simpson.
-Pasos internos
-1.Calcular el punto medio:
+Aquí, el elemento central es el punto medio:
 
-<img width="121" height="73" alt="image" src="https://github.com/user-attachments/assets/f396509f-d673-4ead-b229-a9b1a77ddeb2" />
+𝑎
++
+𝑏
+2
+2
+a+b
+	​
 
-2.Evaluar la función en los tres puntos:
-f(a)
 
-𝑓(𝑥ˉ)
+Este método logra mejores resultados que las técnicas básicas como rectángulos o trapecios, porque incorpora la curvatura de la gráfica al dar mayor peso al valor evaluado en el punto medio.
 
-f(b)
+Análisis del Código
 
-3.Aplicar la fórmula:
+El programa está organizado en tres componentes fundamentales:
 
-<img width="312" height="72" alt="image" src="https://github.com/user-attachments/assets/668ae71f-2889-40f3-acc1-a24a1333dc6c" />
+✔ 1. integracion
 
-📌 4. Cálculo del Error Aproximado
+Acepta como parámetros:
 
-El error se define como la diferencia absoluta entre:
+el límite inferior a,
 
-   * El valor esperado (proporcionado por el docente).
+el límite superior b,
 
-   * El valor obtenido mediante Simpson.
+una función f(x).
+
+Aplica directamente la fórmula del método de Simpson.
+
+Devuelve la aproximación numérica de la integral.
+
+✔ 2. error
+
+Evalúa qué tan cerca está el valor obtenido respecto al valor teórico:
+
+error
+=
+∣
+ 
+real
+−
+aproximado
+ 
+∣
+error=∣real−aproximado∣
+
+Sirve para medir la exactitud del método en cada caso.
+
+✔ 3. Ejecución del programa
+
+Se prueban varias funciones matemáticas reutilizando la misma función de integración, demostrando la potencia de las Higher Order Functions para simplificar y generalizar el código.
+
+Errores y Precisión
+
+Toda técnica numérica introduce una pequeña diferencia entre el valor real y el valor aproximado. En este trabajo, se calcula mediante:
 
 Error
 =
 ∣
  
-esperado
+Valor real
 −
-obtenido
+Valor aproximado
  
 ∣
-Error=∣esperado−obtenido∣
+Error=∣Valor real−Valor aproximado∣
 
-Este error cuantifica qué tan precisa fue la aproximación numérica.
+El tamaño del error depende de varios factores:
 
-<img width="333" height="32" alt="image" src="https://github.com/user-attachments/assets/1f5692aa-1fca-45b0-8225-8bc7cde7ec5a" />
+Qué tan curvada sea la función,
 
-Este error cuantifica qué tan precisa fue la aproximación numérica.
+La suavidad de la gráfica,
 
-📌 5. Conclusiones del Trabajo
+El tamaño del intervalo.
 
-El método de Simpson 1/3 es una técnica efectiva y sencilla para aproximar integrales definidas.
+El método de Simpson suele ser bastante preciso cuando la función es continua y no presenta cambios bruscos en su forma.
 
-El uso de programación funcional en Scala permite expresar estos cálculos de manera más organizada, declarativa y flexible.
+Ventajas de la Programación Funcional
 
-El enfoque mediante funciones de orden superior facilita el manejo de múltiples integrales sin repetir código.
+Adoptar un enfoque funcional aporta beneficios claros:
 
-El cálculo del error permite comparar la aproximación numérica con valores teóricos o exactos.
+Reutilización: la misma función de integración sirve para cualquier f(x).
 
-La combinación de matemáticas y programación funcional muestra cómo Scala es una herramienta potente para problemas numéricos.
+Claridad: la lógica de cálculo queda separada y ordenada.
 
-📌 6. Bibliografía / Fuentes
+Flexibilidad: se pueden usar funciones definidas o anónimas sin cambios adicionales.
 
-* Apunte académico del trabajo “Programación Funcional y Reactiva – Higher Order Functions” 
+Menos errores: cada módulo cumple una tarea clara.
 
-* TrabajoConsulta
-
-* Burden, R., & Faires, J. Numerical Analysis. Cengage Learning.
-
-* Stewart, J. Cálculo de una variable.
-
-* Scala Documentation – Higher Order Functions: https://docs.scala-lang.org/
+Facilidad de prueba: cada función puede evaluarse y verificarse de forma individual.
