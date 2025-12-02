@@ -49,8 +49,10 @@ Pasos internos
 
 1️⃣ Calcular el punto medio:
 x_med = (a + b) / 2
+
 2️⃣ Evaluar la función:
 f(a), f(x_med), f(b)
+
 3️⃣ Aplicar Simpson:
 (b - a) / 6 * [ f(a) + 4·f(x_med) + f(b) ]
 
