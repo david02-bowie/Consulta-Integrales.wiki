@@ -1,176 +1,104 @@
-Integración Numérica con Higher Order Functions – Método de Simpson
-Índice
+# Integración Numérica con Higher Order Functions – Método de Simpson
 
-¿Qué son las Higher Order Functions?
+## ¿Qué son las Higher Order Functions?
 
-Fundamento Matemático del Método de Simpson
+En programación funcional, una *Higher Order Function* (HOF) es una función que puede:
 
-Análisis del Código
+- Recibir otra función como parámetro.
+- Retornar una función como resultado.
+- O realizar ambas acciones.
 
-Errores y Precisión
+Este tipo de funciones permite tratar a las funciones como valores, lo que facilita su reutilización, composición y abstracción.  
+En el contexto de este proyecto, la función encargada de la integración numérica actúa como una HOF porque recibe como argumento una función matemática f(x).  
+Gracias a esto, la misma estructura puede emplearse para integrar cualquier función sin modificar la lógica principal.
 
-Ventajas del Enfoque Funcional
+---
 
-¿Qué son las Higher Order Functions?
+## Fundamento Matemático del Método de Simpson
 
-Dentro del paradigma funcional, una Higher Order Function (HOF) es una función con la capacidad de:
+El método de Simpson 1/3 es un procedimiento numérico para aproximar integrales definidas mediante la construcción de un polinomio parabólico que aproxima la curva entre dos puntos.
 
-Recibir otras funciones como argumentos,
+La fórmula general es:
 
-Retornar funciones,
+\[
+\int_a^b f(x)\, dx \approx \frac{b-a}{6} \left[ f(a) + 4f\left(\frac{a+b}{2}\right) + f(b) \right]
+\]
 
-O ambas cosas a la vez.
+Donde:
 
-Esto significa que las funciones se tratan como valores, lo que permite pasarlas, guardarlas y manipularlas igual que cualquier otro dato.
+- \( a \): límite inferior  
+- \( b \): límite superior  
+- \( \frac{a+b}{2} \): punto medio del intervalo  
 
-En este proyecto, la función integracion es una HOF porque recibe como parámetro una función f(x).
-Gracias a eso, el programa puede integrar diferentes funciones sin cambiar la estructura interna del código.
+El peso 4 asignado al término del punto medio mejora la representación de la curvatura de la función, haciendo que Simpson supere en precisión a métodos como rectángulos y trapecios cuando la función es suave.
 
-Fundamento Matemático del Método de Simpson
+---
 
-El método de Simpson 1/3 es una técnica de integración numérica que aproxima el área bajo una curva ajustando un polinomio de segundo grado sobre el intervalo.
+## Análisis del Código
 
-La aproximación está dada por la expresión:
+El programa está dividido en tres componentes principales:
 
-∫
-𝑎
-𝑏
-𝑓
-(
-𝑥
-)
- 
-𝑑
-𝑥
-≈
-𝑏
-−
-𝑎
-6
-[
-𝑓
-(
-𝑎
-)
-+
-4
-𝑓
-(
-𝑎
-+
-𝑏
-2
-)
-+
-𝑓
-(
-𝑏
-)
-]
-∫
-a
-b
-	​
+### ✔ Función de Integración  
+Es la encargada de aplicar directamente la fórmula del método de Simpson.  
+Recibe:
 
-f(x)dx≈
-6
-b−a
-	​
+- Una función matemática f(x),
+- El límite inferior del intervalo,
+- El límite superior del intervalo.
 
-[f(a)+4f(
-2
-a+b
-	​
+Retorna la aproximación de la integral usando el esquema de Simpson 1/3.
 
-)+f(b)]
+### ✔ Función de Error  
+Permite evaluar la precisión del método mediante:
 
-Aquí, el elemento central es el punto medio:
+\[
+\text{Error} = |\, \text{Valor real} - \text{Valor aproximado} \,|
+\]
 
-𝑎
-+
-𝑏
-2
-2
-a+b
-	​
+Esto proporciona una medida clara para comparar resultados entre diferentes funciones o intervalos.
 
+### ✔ Ejecución General  
+El código aplica la misma función de integración a varias funciones matemáticas, demostrando la reutilización lograda gracias al enfoque funcional y a las Higher Order Functions.
 
-Este método logra mejores resultados que las técnicas básicas como rectángulos o trapecios, porque incorpora la curvatura de la gráfica al dar mayor peso al valor evaluado en el punto medio.
+---
 
-Análisis del Código
+## Errores y Precisión
 
-El programa está organizado en tres componentes fundamentales:
+Toda aproximación numérica implica un margen de error respecto al valor exacto.  
+El error utilizado se define como:
 
-✔ 1. integracion
+\[
+E = |\, \text{Real} - \text{Aproximado} \,|
+\]
 
-Acepta como parámetros:
+Factores que influyen en la precisión:
 
-el límite inferior a,
+- El grado de curvatura de la función.
+- Qué tan suave es la gráfica.
+- El tamaño del intervalo elegido.
+- La presencia de discontinuidades o cambios bruscos.
 
-el límite superior b,
+El método de Simpson tiende a ofrecer errores pequeños cuando la función es continua y no presenta variaciones abruptas.
 
-una función f(x).
+---
 
-Aplica directamente la fórmula del método de Simpson.
+## Ventajas de la Programación Funcional
 
-Devuelve la aproximación numérica de la integral.
+Usar un enfoque funcional aporta varias mejoras importantes:
 
-✔ 2. error
+- **Reutilización de código:** una sola función de integración sirve para múltiples funciones f(x).
+- **Claridad estructural:** cada elemento del cálculo está separado y cumple un rol específico.
+- **Flexibilidad:** se pueden enviar funciones anónimas, funciones definidas o expresiones directamente.
+- **Reducción de errores:** las partes del programa están aisladas, facilitando pruebas y depuración.
+- **Mantenibilidad:** es sencillo extender o adaptar el programa con nuevas funciones a integrar.
 
-Evalúa qué tan cerca está el valor obtenido respecto al valor teórico:
+---
 
-error
-=
-∣
- 
-real
-−
-aproximado
- 
-∣
-error=∣real−aproximado∣
+## Bibliografía
 
-Sirve para medir la exactitud del método en cada caso.
+- Burden, R. & Faires, J. *Análisis Numérico*. Cengage Learning.
+- Atkinson, K. *An Introduction to Numerical Analysis*. Wiley.
+- Chapra, S. & Canale, R. *Métodos Numéricos para Ingenieros*. McGraw-Hill.
+- Documentación oficial de Scala: https://docs.scala-lang.org/
 
-✔ 3. Ejecución del programa
-
-Se prueban varias funciones matemáticas reutilizando la misma función de integración, demostrando la potencia de las Higher Order Functions para simplificar y generalizar el código.
-
-Errores y Precisión
-
-Toda técnica numérica introduce una pequeña diferencia entre el valor real y el valor aproximado. En este trabajo, se calcula mediante:
-
-Error
-=
-∣
- 
-Valor real
-−
-Valor aproximado
- 
-∣
-Error=∣Valor real−Valor aproximado∣
-
-El tamaño del error depende de varios factores:
-
-Qué tan curvada sea la función,
-
-La suavidad de la gráfica,
-
-El tamaño del intervalo.
-
-El método de Simpson suele ser bastante preciso cuando la función es continua y no presenta cambios bruscos en su forma.
-
-Ventajas de la Programación Funcional
-
-Adoptar un enfoque funcional aporta beneficios claros:
-
-Reutilización: la misma función de integración sirve para cualquier f(x).
-
-Claridad: la lógica de cálculo queda separada y ordenada.
-
-Flexibilidad: se pueden usar funciones definidas o anónimas sin cambios adicionales.
-
-Menos errores: cada módulo cumple una tarea clara.
-
-Facilidad de prueba: cada función puede evaluarse y verificarse de forma individual.
+---
