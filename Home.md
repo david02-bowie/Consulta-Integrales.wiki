@@ -1,5 +1,6 @@
 Integración Numérica con el Método de Simpson 1/3
 Usando Programación Funcional en Scala
+
 📌 1. Introducción
 
 La integración numérica permite aproximar el valor de una integral definida cuando resolverla de forma analítica es complejo, imposible o poco práctico.
@@ -14,6 +15,7 @@ Funciones como parámetros
 Estilo declarativo
 
 Uso de map para procesar varias integrales de manera concisa
+
 📌 2. Fundamento Teórico del Método de Simpson 1/3
 
 La integral definida se expresa como:
