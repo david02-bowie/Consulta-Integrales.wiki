@@ -61,6 +61,7 @@ f(a), f(x_med), f(b)
 El error absoluto se calcula con la fórmula:
 
 Error = | esperado - obtenido |
+
 Este valor permite comparar la precisión del método.
 
 📌 5. Conclusiones del Trabajo
