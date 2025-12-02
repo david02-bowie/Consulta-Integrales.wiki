@@ -1,104 +1,82 @@
-# Integración Numérica con Higher Order Functions – Método de Simpson
+Integración Numérica con el Método de Simpson 1/3
+Usando Programación Funcional en Scala
+📌 1. Introducción
 
-## ¿Qué son las Higher Order Functions?
+La integración numérica permite aproximar el valor de una integral definida cuando resolverla de forma analítica es complejo, imposible o poco práctico.
+En este trabajo se implementa el Método de Simpson 1/3, una técnica clásica que aproxima la integral usando una parábola (polinomio de grado 2) que interpola tres puntos de la función.
 
-En programación funcional, una *Higher Order Function* (HOF) es una función que puede:
+Además, se utiliza programación funcional en Scala, aplicando:
 
-- Recibir otra función como parámetro.
-- Retornar una función como resultado.
-- O realizar ambas acciones.
+Funciones de orden superior
 
-Este tipo de funciones permite tratar a las funciones como valores, lo que facilita su reutilización, composición y abstracción.  
-En el contexto de este proyecto, la función encargada de la integración numérica actúa como una HOF porque recibe como argumento una función matemática f(x).  
-Gracias a esto, la misma estructura puede emplearse para integrar cualquier función sin modificar la lógica principal.
+Funciones como parámetros
 
----
+Estilo declarativo
 
-## Fundamento Matemático del Método de Simpson
+Uso de map para procesar varias integrales de manera concisa
+📌 2. Fundamento Teórico del Método de Simpson 1/3
 
-El método de Simpson 1/3 es un procedimiento numérico para aproximar integrales definidas mediante la construcción de un polinomio parabólico que aproxima la curva entre dos puntos.
+La integral definida se expresa como:
+∫ₐᵇ f(x) dx
 
-La fórmula general es:
+El método aproxima esta integral mediante un polinomio cuadrático que pasa por:
+f(a),  f( (a + b) / 2 ),  f(b)
 
-\[
-\int_a^b f(x)\, dx \approx \frac{b-a}{6} \left[ f(a) + 4f\left(\frac{a+b}{2}\right) + f(b) \right]
-\]
+Fórmula del Método de Simpson 1/3
+Simpson ≈ (b - a) / 6 * [ f(a) + 4·f( (a+b)/2 ) + f(b) ]
 
-Donde:
+Interpretación gráfica
 
-- \( a \): límite inferior  
-- \( b \): límite superior  
-- \( \frac{a+b}{2} \): punto medio del intervalo  
+* Se divide el intervalo [a, b] en dos partes.
 
-El peso 4 asignado al término del punto medio mejora la representación de la curvatura de la función, haciendo que Simpson supere en precisión a métodos como rectángulos y trapecios cuando la función es suave.
+* Se evalúan tres puntos: límite inferior, punto medio y límite superior.
 
----
+* Se ajusta una parábola que modela la función en ese tramo.
 
-## Análisis del Código
+* Se calcula el área bajo esa parábola.
 
-El programa está dividido en tres componentes principales:
+📌 3. Diseño de la Función integracion
 
-### ✔ Función de Integración  
-Es la encargada de aplicar directamente la fórmula del método de Simpson.  
-Recibe:
+La función debe cumplir:
 
-- Una función matemática f(x),
-- El límite inferior del intervalo,
-- El límite superior del intervalo.
+Parámetros
+f(x) → función matemática  
+a    → límite inferior  
+b    → límite superior
+Pasos internos
 
-Retorna la aproximación de la integral usando el esquema de Simpson 1/3.
+1️⃣ Calcular el punto medio:
+x_med = (a + b) / 2
+2️⃣ Evaluar la función:
+f(a), f(x_med), f(b)
+3️⃣ Aplicar Simpson:
+(b - a) / 6 * [ f(a) + 4·f(x_med) + f(b) ]
 
-### ✔ Función de Error  
-Permite evaluar la precisión del método mediante:
+📌 4. Cálculo del Error Aproximado
 
-\[
-\text{Error} = |\, \text{Valor real} - \text{Valor aproximado} \,|
-\]
+El error absoluto se calcula con la fórmula:
+Error = | esperado - obtenido |
+Este valor permite comparar la precisión del método.
 
-Esto proporciona una medida clara para comparar resultados entre diferentes funciones o intervalos.
+📌 5. Conclusiones del Trabajo
 
-### ✔ Ejecución General  
-El código aplica la misma función de integración a varias funciones matemáticas, demostrando la reutilización lograda gracias al enfoque funcional y a las Higher Order Functions.
+El Método de Simpson 1/3 ofrece una aproximación eficiente y sencilla.
 
----
+La programación funcional en Scala permite expresar los cálculos de forma declarativa.
 
-## Errores y Precisión
+Las funciones de orden superior evitan repetición de código al integrar múltiples funciones distintas.
 
-Toda aproximación numérica implica un margen de error respecto al valor exacto.  
-El error utilizado se define como:
+El error absoluto permite evaluar objetivamente la precisión numérica.
 
-\[
-E = |\, \text{Real} - \text{Aproximado} \,|
-\]
+Scala demuestra ser una herramienta poderosa para aplicaciones matemáticas.
 
-Factores que influyen en la precisión:
+📌 6. Bibliografía / Fuentes
 
-- El grado de curvatura de la función.
-- Qué tan suave es la gráfica.
-- El tamaño del intervalo elegido.
-- La presencia de discontinuidades o cambios bruscos.
+Apunte académico Programación Funcional y Reactiva – Higher Order Functions
 
-El método de Simpson tiende a ofrecer errores pequeños cuando la función es continua y no presenta variaciones abruptas.
+Burden & Faires, Numerical Analysis
 
----
+Stewart, Cálculo de una variable
 
-## Ventajas de la Programación Funcional
-
-Usar un enfoque funcional aporta varias mejoras importantes:
-
-- **Reutilización de código:** una sola función de integración sirve para múltiples funciones f(x).
-- **Claridad estructural:** cada elemento del cálculo está separado y cumple un rol específico.
-- **Flexibilidad:** se pueden enviar funciones anónimas, funciones definidas o expresiones directamente.
-- **Reducción de errores:** las partes del programa están aisladas, facilitando pruebas y depuración.
-- **Mantenibilidad:** es sencillo extender o adaptar el programa con nuevas funciones a integrar.
-
----
-
-## Bibliografía
-
-- Burden, R. & Faires, J. *Análisis Numérico*. Cengage Learning.
-- Atkinson, K. *An Introduction to Numerical Analysis*. Wiley.
-- Chapra, S. & Canale, R. *Métodos Numéricos para Ingenieros*. McGraw-Hill.
-- Documentación oficial de Scala: https://docs.scala-lang.org/
-
----
+Scala Documentation – Higher Order Functions:
+https://docs.scala-lang.org/
